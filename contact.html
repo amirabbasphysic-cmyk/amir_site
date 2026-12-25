@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تماس و سفارش — کافه نور</title>
+    <meta name="description" content="اطلاعات تماس، نشانی، ساعات کاری و ثبت سفارش مستقیم از طریق تلگرام در کافه نور." />
+    <meta property="og:title" content="تماس و سفارش — کافه نور" />
+    <meta property="og:description" content="ثبت مستقیم سفارش داخل کافه، بیرون‌بر و ارسال پیک در تلگرام کافه نور." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+  <body class="ambient-canvas">
+    <div id="site-header-slot"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="section-header reveal is-visible" style="margin-bottom:0;">
+            <span class="eyebrow eyebrow-gold" data-i18n="contactEyebrow">تماس و سفارش مستقیم</span>
+            <h1 class="hero-title font-display" data-i18n="contactTitle">هر زمان که بخواهید کنار شما هستیم</h1>
+            <p class="lead" data-i18n="contactLead">سفارش داخل کافه، بیرون‌بر یا ارسال پیک را مستقیماً از طریق تلگرام ثبت کنید تا بلافاصله به باریستا برسد.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container">
+          <div class="contact-grid">
+            <!-- Direct Telegram Order Form -->
+            <div class="panel-card reveal is-visible">
+              <h2 class="section-title font-display" style="font-size:22px; margin-bottom:20px;" data-i18n="formHeading">ارسال سفارش یا پیام در تلگرام</h2>
+              <form id="telegram-contact-form" class="form-grid" novalidate>
+                <div class="form-grid form-grid-2">
+                  <div class="field">
+                    <label for="cf-name" data-i18n="formName">نام و نام خانوادگی</label>
+                    <input type="text" id="cf-name" class="text-input" data-i18n-placeholder="formNamePh" placeholder="مثلاً: سارا محمدی" />
+                  </div>
+                  <div class="field">
+                    <label for="cf-phone" data-i18n="formPhone">شماره تماس</label>
+                    <input type="tel" id="cf-phone" class="text-input tabular-nums" data-i18n-placeholder="formPhonePh" placeholder="۰۹۱۲..." />
+                  </div>
+                </div>
+
+                <div class="form-grid form-grid-2">
+                  <div class="field">
+                    <label for="cf-type" data-i18n="formType">نوع سفارش</label>
+                    <select id="cf-type" class="select-input">
+                      <option value="dine" data-i18n="formTypeDine">داخل کافه (میز)</option>
+                      <option value="pickup" data-i18n="formTypePickup">تحویل حضوری</option>
+                      <option value="delivery" data-i18n="formTypeDelivery">ارسال با پیک</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="cf-addr" data-i18n="formTableOrAddr">شماره میز یا آدرس ارسال</label>
+                    <input type="text" id="cf-addr" class="text-input" data-i18n-placeholder="formTableOrAddrPh" placeholder="مثلاً: میز ۰۴ یا خیابان فرشته..." />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="cf-message" data-i18n="formMessage">پیام یا یادداشت سفارش</label>
+                  <textarea id="cf-message" class="text-area" data-i18n-placeholder="formMessagePh" placeholder="توضیحات تکمیلی، زمان تحویل یا سفارش ویژه..."></textarea>
+                </div>
+
+                <label style="display:flex; align-items:center; gap:10px; font-size:13.5px; color:var(--on-surface-variant); cursor:pointer;">
+                  <input type="checkbox" id="cf-include-cart" checked style="width:18px; height:18px; accent-color:var(--dark-wood);" />
+                  <span data-i18n="formIncludeCart">اقلام سبد سفارش من نیز به پیام تلگرام اضافه شود</span>
+                </label>
+
+                <div style="display:flex; flex-wrap:wrap; gap:12px; padding-top:6px;">
+                  <a href="https://t.me/KafeNoorOrder" id="cf-send-tg" target="_blank" rel="noopener noreferrer" class="btn btn-telegram" style="flex:1; min-width:200px;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                    <span data-i18n="formSendTg">ارسال سفارش در تلگرام</span>
+                  </a>
+                  <button type="button" id="cf-copy-btn" class="btn btn-secondary" data-i18n="formCopy">کپی متن سفارش</button>
+                </div>
+
+                <div id="cf-notice" class="notice-banner" hidden>
+                  <span>پیام سفارش برای تلگرام آماده شد</span>
+                </div>
+              </form>
+            </div>
+
+            <!-- Info Column & Architectural Map -->
+            <div class="info-stack reveal is-visible">
+              <div class="info-row">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <div class="info-label" data-i18n="infoAddressLabel">نشانی</div>
+                  <div class="info-value" data-i18n="infoAddressVal">تهران، خیابان فرشته، پلاک ۲۸، طبقه همکف</div>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                  <div class="info-label" data-i18n="infoHoursLabel">ساعات کاری</div>
+                  <div class="info-value" data-i18n="infoHoursVal">همه‌روزه از ۸:۰۰ صبح تا ۲۳:۰۰ شب</div>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <div class="info-label" data-i18n="infoPhoneLabel">تلفن تماس</div>
+                  <div class="info-value tabular-nums" dir="ltr" style="text-align:start;">021-8890-4412</div>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                </div>
+                <div>
+                  <div class="info-label" data-i18n="infoTgLabel">سفارش در تلگرام</div>
+                  <a href="https://t.me/KafeNoorOrder" target="_blank" rel="noopener noreferrer" class="info-value" dir="ltr" style="display:inline-block; color:var(--olive);">@KafeNoorOrder</a>
+                </div>
+              </div>
+
+              <!-- Stylized Offline Architectural Map Card -->
+              <div class="map-card" aria-label="Neighborhood map">
+                <svg class="map-art" viewBox="0 0 420 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="420" height="220" fill="#EFE8DC" />
+                  <path d="M-10 45 L430 68" stroke="#FAF7F0" stroke-width="16" />
+                  <path d="M-10 140 L430 120" stroke="#FAF7F0" stroke-width="22" />
+                  <path d="M95 -10 L135 230" stroke="#FAF7F0" stroke-width="14" />
+                  <path d="M275 -10 L245 230" stroke="#FAF7F0" stroke-width="18" />
+                  <rect x="148" y="80" width="84" height="36" rx="6" fill="#E3DACB" />
+                  <rect x="290" y="75" width="76" height="44" rx="6" fill="#E3DACB" />
+                  <rect x="30" y="86" width="58" height="38" rx="6" fill="#E3DACB" />
+                  <circle cx="208" cy="128" r="14" fill="#5C4033" opacity="0.16" />
+                  <circle cx="208" cy="128" r="6" fill="#5C4033" stroke="#FAF7F0" stroke-width="2.5" />
+                </svg>
+                <div class="map-overlay">
+                  <div>
+                    <div style="font-size:13.5px; font-weight:700; color:var(--dark-wood);" data-i18n="mapTitle">کافه نور — فرشته</div>
+                    <div style="font-size:12px; color:var(--on-surface-variant);" data-i18n="mapSub">پارکینگ اختصاصی در کوچه کناری</div>
+                  </div>
+                  <a href="https://t.me/KafeNoorOrder" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">تلگرام</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section hairline-top">
+        <div class="container" style="max-width:860px;">
+          <div class="section-header reveal">
+            <span class="eyebrow" data-i18n="faqEyebrow">سوالات متداول</span>
+            <h2 class="section-title font-display" data-i18n="faqTitle">پاسخ سریع پیش از سفارش</h2>
+          </div>
+          <div class="faq-list reveal">
+            <div class="faq-item open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span data-i18n="faq1Q">سفارش از طریق تلگرام چگونه تایید می‌شود؟</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-answer" data-i18n="faq1A">پس از زدن دکمه سفارش در تلگرام، پیام کامل اقلام همراه با اندازه، نوع شیر و توضیح باریستا به صورت خودکار آماده می‌شود. تیم ما در کمتر از ۲ دقیقه سفارش شما را تایید می‌کند.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span data-i18n="faq2Q">آیا شیرهای گیاهی بدون قند موجود است؟</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-answer" data-i18n="faq2A">بله، شیر جو دوسر و شیر بادام باریستا بدون شکر افزوده روی تمام نوشیدنی‌های گرم و سرد قابل انتخاب است.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span data-i18n="faq3Q">زمان آماده‌سازی سفارش بیرون‌بر چقدر است؟</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="faq-answer" data-i18n="faq3A">سفارش‌های اسپرسو و کلد برو معمولاً طی ۴ تا ۷ دقیقه آماده می‌شوند و شیرینی‌ها به صورت گرم بسته‌بندی می‌گردند.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-slot"></div>
+
+    <script src="./assets/js/data.js"></script>
+    <script src="./assets/js/app.js"></script>
+  </body>
+</html>

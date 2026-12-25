@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>منو و محصولات — کافه نور</title>
+    <meta name="description" content="مشاهده منوی کامل نوشیدنی‌های اسپرسو، کلد برو، چای زعفرانی و شیرینی‌های روزانه کافه نور همراه با امکان سفارشی‌سازی و سفارش در تلگرام." />
+    <meta property="og:title" content="منو و محصولات — کافه نور" />
+    <meta property="og:description" content="مشاهده منوی کامل کافه نور همراه با سفارشی‌سازی اندازه، نوع شیر، دما و سفارش مستقیم در تلگرام." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+  <body class="ambient-canvas">
+    <div id="site-header-slot"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="section-header reveal is-visible" style="margin-bottom:0;">
+            <span class="eyebrow eyebrow-gold" data-i18n="productsEyebrow">منوی کامل کافه نور</span>
+            <h1 class="hero-title font-display" data-i18n="productsTitle">نوشیدنی‌ها و شیرینی‌های دست‌ساز</h1>
+            <p class="lead" data-i18n="productsLead">روی هر محصول کلیک کنید تا اندازه، نوع شیر، دما و یادداشت باریستا را به دلخواه تنظیم کنید و مستقیماً در تلگرام سفارش دهید.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container">
+          <div class="filter-toolbar reveal is-visible">
+            <div class="filter-tabs" role="tablist" aria-label="Menu categories">
+              <button type="button" class="filter-tab active" data-filter-cat="all" data-i18n="catAll">همه</button>
+              <button type="button" class="filter-tab" data-filter-cat="espresso" data-i18n="catEspresso">اسپرسو</button>
+              <button type="button" class="filter-tab" data-filter-cat="cold" data-i18n="catCold">قهوه سرد</button>
+              <button type="button" class="filter-tab" data-filter-cat="tea" data-i18n="catTea">چای و دمنوش</button>
+              <button type="button" class="filter-tab" data-filter-cat="pastry" data-i18n="catPastry">شیرینی و دسر</button>
+            </div>
+
+            <div class="search-sort-group">
+              <div class="search-field">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="catalog-search" class="text-input" data-i18n-placeholder="searchPlaceholder" placeholder="جستجو در منو..." />
+              </div>
+              <select id="catalog-sort" class="select-input sort-select" aria-label="Sort menu">
+                <option value="featured" data-i18n="sortFeatured">پیشنهادی</option>
+                <option value="price-asc" data-i18n="sortPriceAsc">ارزان‌ترین</option>
+                <option value="price-desc" data-i18n="sortPriceDesc">گران‌ترین</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="products-grid" id="catalog-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-slot"></div>
+
+    <script src="./assets/js/data.js"></script>
+    <script src="./assets/js/app.js"></script>
+  </body>
+</html>
